@@ -1,36 +1,35 @@
 #!/usr/bin/env python3
-"""Empty Mug, 3 PM: one short text, in the mug's own voice.
+"""Empty Mug, 3 PM — a thirsty mug files its afternoon complaint.
 
-The joke is a small betrayal story: the mug has sat empty and
-desk-bound since morning, watched its owner flirt with a paper
-cup in a meeting, and now demands an afternoon refill with the
-only leverage it has.
+The voice is pure mug: dry since the morning standup, ignored on
+the desk while a disposable paper cup got all the attention, and
+now bargaining for a refill with the one secret it knows.
 """
 
 import os
 
 TEXT = (
-    "3 PM. Empty since 9, stuck on this desk, and I saw you "
-    "flirt with a paper cup in the meeting. Refill me, "
-    "traitor — I'm keeping your good pen hostage."
+    "3 PM. Empty since the standup, watching you sip that paper "
+    "cup like I don't exist. Refill me now, or I tell everyone "
+    "you talk to me."
 )
 
 
-def output_path():
-    """Where the grader expects the single entry text."""
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    return os.path.join(out_dir, "entry.txt")
+def destination():
+    """Resolve where the single entry text must land."""
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    return os.path.join(folder, "entry.txt")
 
 
 def main():
-    # Hard gate from the brief: 1-160 UTF-8 characters, real text.
-    assert 1 <= len(TEXT) <= 160, f"text is {len(TEXT)} characters"
-    assert TEXT.strip(), "text must not be only whitespace"
+    # The brief's hard limits: real text, 1 to 160 characters.
+    assert TEXT.strip(), "the mug must actually say something"
+    assert 1 <= len(TEXT) <= 160, f"text length is {len(TEXT)}"
 
-    path = output_path()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(TEXT + "\n")
+    target = destination()
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(TEXT + "\n")
 
 
 if __name__ == "__main__":

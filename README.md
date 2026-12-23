@@ -4,21 +4,22 @@
 
 # Empty Mug, 3 PM: One Text, 160 Characters
 
-A make.fun entry: one short text spoken by an empty coffee mug at
-3 PM. The mug has been dry and desk-bound since 9, caught its owner
-flirting with a paper cup in a meeting, and demands an afternoon
-refill — with the owner's good pen as leverage.
+My entry for this make.fun bounty is a single short message in the
+voice of a coffee mug that has sat empty on the desk all day. By
+mid-afternoon it has watched its owner choose a disposable paper
+cup instead, so it demands a refill and threatens to expose the
+owner's habit of talking to it.
 
-The final text (149 characters):
+The final text:
 
-> 3 PM. Empty since 9, stuck on this desk, and I saw you flirt with a paper cup in the meeting. Refill me, traitor — I'm keeping your good pen hostage.
+> 3 PM. Empty since the standup, watching you sip that paper cup like I don't exist. Refill me now, or I tell everyone you talk to me.
 
-## Run
+## How to run
 
 ```sh
 MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-This writes the text to `out/entry.txt`. Without
-`MAKEFUN_OUTPUT_DIR`, it writes to `/output/entry.txt`. Python
-standard library only.
+That writes the text into `out/entry.txt`; without the environment
+variable it falls back to `/output/entry.txt`. Standard library
+only, no dependencies.
